@@ -5,13 +5,13 @@ import TodoCard from '../components/TodoCard';
 import { getAllTodos, createTodo, setTodoCompletion, deleteTodo, summarizeTodos } from '../api';
 
 export default function TodoPage() {
-  const [todos,          setTodos]          = useState([]);
-  const [loading,        setLoading]        = useState(true);
-  const [error,          setError]          = useState(null);
-  const [summary,        setSummary]        = useState(null);
-  const [summaryLoading, setSummaryLoading] = useState(false);
-  const [summaryError,   setSummaryError]   = useState(null);
-  const [showSummary,    setShowSummary]    = useState(false);
+  const [todos,setTodos]          = useState([]);
+  const [loading,setLoading]        = useState(true);
+  const [error,setError]          = useState(null);
+  const [summary,setSummary]        = useState(null);
+  const [summaryLoading,setSummaryLoading] = useState(false);
+  const [summaryError,setSummaryError]   = useState(null);
+  const [showSummary,setShowSummary]    = useState(false);
   const navigate = useNavigate();
 
   const username = localStorage.getItem('username') || 'there';
@@ -120,7 +120,7 @@ export default function TodoPage() {
                 AI is analyzing your todos…
               </>
             ) : (
-              '✨ Summarize My Todos'
+              'Summarize My Todos'
             )}
           </button>
         </div>
@@ -152,7 +152,7 @@ export default function TodoPage() {
 
         {error && !loading && (
           <div className="error-banner">
-            <span>⚠ {error}</span>
+            <span>{error}</span>
             <button className="retry-btn" onClick={fetchTodos}>Retry</button>
           </div>
         )}
